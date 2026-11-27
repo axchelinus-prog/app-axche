@@ -1,0 +1,11 @@
+{
+  "name": "xalio-stasis",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "ari-client": "^2.2.0"
+  }
+}

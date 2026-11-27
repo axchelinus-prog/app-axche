@@ -1,0 +1,40 @@
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: asterisk
+    restart: unless-stopped
+
+    ports:
+      - "8088:8088"
+      - "5038:5038"
+      - "5060:5060/udp"
+      - "5060:5060/tcp"
+      - "5061:5061/tcp"
+      - "20000-20100:20000-20100/udp"
+
+    environment:
+      - TZ=Asia/Jakarta
+
+    volumes:
+      - ./asterisk/etc:/etc/asterisk
+      - asterisk-lib:/var/lib/asterisk
+      - asterisk-spool:/var/spool/asterisk
+      - asterisk-log:/var/log/asterisk
+
+  stasis:
+    build: ./stasis
+    container_name: xalio-stasis
+    restart: unless-stopped
+    depends_on:
+      - asterisk
+    environment:
+      - TZ=Asia/Jakarta
+      - ARI_URL=http://asterisk:8088
+      - ARI_USER=xalio
+      - ARI_PASS=xaliosenchu
+      - ARI_APP=xalio
+
+volumes:
+  asterisk-lib:
+  asterisk-spool:
+  asterisk-log:
